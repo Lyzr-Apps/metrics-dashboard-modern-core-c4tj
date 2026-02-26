@@ -1,0 +1,30 @@
+{
+  "agent_name": "Report & Notification Agent",
+  "agent_id": "69a035e346d462ee9ae704b9",
+  "description": "Generates a structured performance report based on user-configured parameters and delivers it via Slack or Teams channel as a formatted message",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "report_content": "string",
+    "delivery_status": "string",
+    "delivery_channel": "string",
+    "channel_name": "string",
+    "delivered_at": "string",
+    "metrics_included": "string",
+    "date_range": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "report_title": "sample string",
+    "report_content": "sample string",
+    "delivery_status": "sample string",
+    "delivery_channel": "sample string",
+    "channel_name": "sample string",
+    "delivered_at": "sample string",
+    "metrics_included": "sample string",
+    "date_range": "sample string",
+    "summary": "sample string"
+  }
+}

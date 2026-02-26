@@ -1,0 +1,32 @@
+{
+  "agent_name": "Calendar Data Agent",
+  "agent_id": "69a035c2c6a798eabfb32aaa",
+  "description": "Collects meeting frequency, duration, attendee overlap, free/busy ratios from Google Calendar",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "total_meetings": "number",
+    "avg_meetings_per_day": "number",
+    "avg_duration_minutes": "number",
+    "total_meeting_hours": "number",
+    "free_time_percentage": "number",
+    "busy_time_percentage": "number",
+    "avg_attendees": "number",
+    "recurring_meetings": "number",
+    "date_range": "string",
+    "analysis": "string"
+  },
+  "example_response": {
+    "total_meetings": 0,
+    "avg_meetings_per_day": 0,
+    "avg_duration_minutes": 0,
+    "total_meeting_hours": 0,
+    "free_time_percentage": 0,
+    "busy_time_percentage": 0,
+    "avg_attendees": 0,
+    "recurring_meetings": 0,
+    "date_range": "sample string",
+    "analysis": "sample string"
+  }
+}

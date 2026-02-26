@@ -1,0 +1,154 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Query", "nodeCategory": "input"},
+      {"id": "metrics_orchestrator", "type": "Agent", "label": "Metrics Orchestrator", "nodeCategory": "agent"},
+      {"id": "gmail_data_agent", "type": "Agent", "label": "Gmail Data Agent", "nodeCategory": "agent"},
+      {"id": "slack_data_agent", "type": "Agent", "label": "Slack Data Agent", "nodeCategory": "agent"},
+      {"id": "calendar_data_agent", "type": "Agent", "label": "Calendar Data Agent", "nodeCategory": "agent"},
+      {"id": "teams_data_agent", "type": "Agent", "label": "Teams Data Agent", "nodeCategory": "agent"},
+      {"id": "report_notification_agent", "type": "Agent", "label": "Report & Notification Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Dashboard Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "metrics_orchestrator"},
+      {"source": "metrics_orchestrator", "target": "gmail_data_agent"},
+      {"source": "metrics_orchestrator", "target": "slack_data_agent"},
+      {"source": "metrics_orchestrator", "target": "calendar_data_agent"},
+      {"source": "metrics_orchestrator", "target": "teams_data_agent"},
+      {"source": "gmail_data_agent", "target": "output_node"},
+      {"source": "slack_data_agent", "target": "output_node"},
+      {"source": "calendar_data_agent", "target": "output_node"},
+      {"source": "teams_data_agent", "target": "output_node"},
+      {"source": "input_node", "target": "report_notification_agent"},
+      {"source": "report_notification_agent", "target": "output_node"}
+    ]
+  },
+  "agents": {
+    "metrics_orchestrator": {
+      "agent_id": "69a035e2c6a798eabfb32aba",
+      "name": "Metrics Orchestrator",
+      "type": "manager",
+      "description": "Coordinates all data collection sub-agents, aggregates raw metrics from Gmail, Slack, Calendar, and Teams into unified performance insights with trend analysis",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69a035c1784e34bde209271a",
+        "69a035c2f8abd4bd5d76b5dc",
+        "69a035c2c6a798eabfb32aaa",
+        "69a035c3ad0e3e516efdf609"
+      ],
+      "tool_configs": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "gmail_data_agent": {
+      "agent_id": "69a035c1784e34bde209271a",
+      "name": "Gmail Data Agent",
+      "type": "sub-agent",
+      "description": "Fetches email volume, response times, thread counts, and sender/recipient patterns from Gmail",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_FETCH_EMAILS", "GMAIL_LIST_THREADS", "GMAIL_GET_PROFILE"]
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "slack_data_agent": {
+      "agent_id": "69a035c2f8abd4bd5d76b5dc",
+      "name": "Slack Data Agent",
+      "type": "sub-agent",
+      "description": "Retrieves channel activity, message frequency, reaction counts, and team engagement metrics from Slack",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "slack",
+          "tool_source": "composio",
+          "action_names": ["SLACK_LIST_ALL_CHANNELS", "SLACK_FETCH_CONVERSATION_HISTORY"]
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "calendar_data_agent": {
+      "agent_id": "69a035c2c6a798eabfb32aaa",
+      "name": "Calendar Data Agent",
+      "type": "sub-agent",
+      "description": "Collects meeting frequency, duration, attendee overlap, free/busy ratios from Google Calendar",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "action_names": ["GOOGLECALENDAR_LIST_CALENDARS", "GOOGLECALENDAR_FIND_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_LIST_EVENTS"]
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "teams_data_agent": {
+      "agent_id": "69a035c3ad0e3e516efdf609",
+      "name": "Teams Data Agent",
+      "type": "sub-agent",
+      "description": "Gathers channel message counts, chat activity, and collaboration frequency from Microsoft Teams",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "msteams",
+          "tool_source": "composio",
+          "action_names": ["MSTEAMS_LIST_TEAMS", "MSTEAMS_LIST_CHANNELS", "MSTEAMS_SEND_CHANNEL_MESSAGE"]
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "report_notification_agent": {
+      "agent_id": "69a035e346d462ee9ae704b9",
+      "name": "Report & Notification Agent",
+      "type": "independent",
+      "description": "Generates a structured performance report based on user-configured parameters and delivers it via Slack or Teams channel as a formatted message",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tool_configs": [
+        {
+          "tool_name": "slack",
+          "tool_source": "composio",
+          "action_names": ["SLACK_CHAT_POST_MESSAGE"]
+        },
+        {
+          "tool_name": "msteams",
+          "tool_source": "composio",
+          "action_names": ["MSTEAMS_SEND_CHANNEL_MESSAGE"]
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  }
+}

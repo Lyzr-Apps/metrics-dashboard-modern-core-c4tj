@@ -1,0 +1,32 @@
+{
+  "agent_name": "Teams Data Agent",
+  "agent_id": "69a035c3ad0e3e516efdf609",
+  "description": "Gathers channel message counts, chat activity, and collaboration frequency from Microsoft Teams",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "total_teams": "number",
+    "total_channels": "number",
+    "total_messages": "number",
+    "avg_messages_per_day": "number",
+    "active_users": "number",
+    "chat_activity": "number",
+    "collaboration_score": "number",
+    "top_channels": "string",
+    "date_range": "string",
+    "analysis": "string"
+  },
+  "example_response": {
+    "total_teams": 0,
+    "total_channels": 0,
+    "total_messages": 0,
+    "avg_messages_per_day": 0,
+    "active_users": 0,
+    "chat_activity": 0,
+    "collaboration_score": 0,
+    "top_channels": "sample string",
+    "date_range": "sample string",
+    "analysis": "sample string"
+  }
+}

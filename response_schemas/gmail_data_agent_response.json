@@ -1,0 +1,30 @@
+{
+  "agent_name": "Gmail Data Agent",
+  "agent_id": "69a035c1784e34bde209271a",
+  "description": "Fetches email volume, response times, thread counts, and sender/recipient patterns from Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_volume_sent": "number",
+    "email_volume_received": "number",
+    "avg_response_time_hours": "number",
+    "thread_count": "number",
+    "active_threads": "number",
+    "top_senders": "string",
+    "top_recipients": "string",
+    "date_range": "string",
+    "analysis": "string"
+  },
+  "example_response": {
+    "email_volume_sent": 0,
+    "email_volume_received": 0,
+    "avg_response_time_hours": 0,
+    "thread_count": 0,
+    "active_threads": 0,
+    "top_senders": "sample string",
+    "top_recipients": "sample string",
+    "date_range": "sample string",
+    "analysis": "sample string"
+  }
+}

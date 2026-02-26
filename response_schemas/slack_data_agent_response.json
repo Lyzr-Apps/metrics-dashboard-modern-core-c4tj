@@ -1,0 +1,32 @@
+{
+  "agent_name": "Slack Data Agent",
+  "agent_id": "69a035c2f8abd4bd5d76b5dc",
+  "description": "Retrieves channel activity, message frequency, reaction counts, and team engagement metrics from Slack",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "total_channels": "number",
+    "active_channels": "number",
+    "total_messages": "number",
+    "avg_messages_per_day": "number",
+    "reaction_count": "number",
+    "active_users": "number",
+    "engagement_rate": "number",
+    "top_channels": "string",
+    "date_range": "string",
+    "analysis": "string"
+  },
+  "example_response": {
+    "total_channels": 0,
+    "active_channels": 0,
+    "total_messages": 0,
+    "avg_messages_per_day": 0,
+    "reaction_count": 0,
+    "active_users": 0,
+    "engagement_rate": 0,
+    "top_channels": "sample string",
+    "date_range": "sample string",
+    "analysis": "sample string"
+  }
+}

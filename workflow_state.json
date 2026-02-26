@@ -1,0 +1,28 @@
+{
+  "agents": {
+    "metrics_orchestrator": {
+      "agent_id": "69a035e2c6a798eabfb32aba",
+      "type": "manager"
+    },
+    "gmail_data_agent": {
+      "agent_id": "69a035c1784e34bde209271a",
+      "type": "sub-agent"
+    },
+    "slack_data_agent": {
+      "agent_id": "69a035c2f8abd4bd5d76b5dc",
+      "type": "sub-agent"
+    },
+    "calendar_data_agent": {
+      "agent_id": "69a035c2c6a798eabfb32aaa",
+      "type": "sub-agent"
+    },
+    "teams_data_agent": {
+      "agent_id": "69a035c3ad0e3e516efdf609",
+      "type": "sub-agent"
+    },
+    "report_notification_agent": {
+      "agent_id": "69a035e346d462ee9ae704b9",
+      "type": "independent"
+    }
+  }
+}
